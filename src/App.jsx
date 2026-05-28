@@ -17,7 +17,7 @@ function App() {
         </Routes>
       </main>
       <footer className="footer">
-        <p>EduLens © 2024 | Powered by SVM & FastAPI</p>
+        <p>EduLens © 2026 | Powered by SVM & FastAPI</p>
       </footer>
     </div>
   );
