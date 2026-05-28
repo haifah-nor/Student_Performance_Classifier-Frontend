@@ -1,0 +1,235 @@
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.about-header {
+  padding: 1.35rem 1.4rem;
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+}
+
+.about-header h1 {
+  margin: 0 0 0.42rem;
+  color: var(--text-primary);
+  font-size: clamp(2rem, 5.4vw, 3rem);
+  letter-spacing: -0.04em;
+}
+
+.about-header p {
+  margin: 0;
+  color: var(--text-secondary);
+  max-width: 720px;
+}
+
+.model-section,
+.metrics-section,
+.features-list-section {
+  padding: 1.2rem 1.2rem 1.1rem;
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(6px);
+}
+
+.model-section h2,
+.metrics-section h2,
+.features-list-section h2 {
+  margin: 0 0 1rem;
+  color: var(--text-primary);
+  font-size: 1.25rem;
+}
+
+.model-cards,
+.metrics-grid,
+.features-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.model-cards {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.model-card,
+.metric-card,
+.feature-category {
+  border-radius: calc(var(--radius) - 6px);
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.52);
+  box-shadow: var(--shadow-sm);
+}
+
+.theme-dark .model-card,
+.theme-dark .metric-card,
+.theme-dark .feature-category {
+  background: rgba(6, 12, 24, 0.7);
+}
+
+.model-card,
+.feature-category {
+  padding: 1rem;
+}
+
+.model-card h3,
+.feature-category h3 {
+  margin: 0 0 0.28rem;
+  color: var(--text-primary);
+}
+
+.model-card p,
+.feature-category li,
+.metric-label,
+.warning-note {
+  color: var(--text-secondary);
+}
+
+.metric-card {
+  padding: 1.05rem 0.95rem;
+  text-align: left;
+}
+
+.metric-value {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.metric-label {
+  font-size: 0.84rem;
+}
+
+.metrics-grid {
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 1rem;
+}
+
+.class-report {
+  padding: 1rem;
+  border-radius: calc(var(--radius) - 6px);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  margin-bottom: 0.9rem;
+}
+
+.class-report h3 {
+  margin: 0 0 0.75rem;
+  color: var(--text-primary);
+}
+
+.class-table {
+  overflow-x: auto;
+}
+
+.class-table-header,
+.class-table-row {
+  display: grid;
+  grid-template-columns: 64px 1fr 1fr 1fr 68px;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.68rem 0.72rem;
+  border-radius: 0.7rem;
+}
+
+.class-table-header {
+  margin-bottom: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  background: rgba(37, 99, 235, 0.08);
+}
+
+.class-table-row {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  border: 1px solid rgba(148,163,184,0.18);
+  margin-bottom: 0.38rem;
+  background: rgba(255,255,255,0.54);
+}
+
+.theme-dark .class-table-row {
+  background: rgba(7,12,24,0.72);
+}
+
+.class-table-row .warning {
+  color: var(--warning);
+  font-weight: 800;
+}
+
+.warning-note {
+  padding: 0.9rem 0.95rem;
+  border-radius: 0.8rem;
+  background: var(--warning-soft);
+  border: 1px solid rgba(217,119,6,0.24);
+  line-height: 1.5;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
+}
+
+.feature-category ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  margin: 0;
+  padding: 0;
+}
+
+.feature-category li {
+  position: relative;
+  padding-left: 0.95rem;
+  font-size: 0.84rem;
+}
+
+.feature-category li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.loading,
+.error-message {
+  border-radius: 0.9rem;
+  padding: 0.9rem 1rem;
+  font-size: 0.9rem;
+}
+
+.loading {
+  background: var(--bg-soft);
+  color: var(--text-secondary);
+}
+
+.error-message {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+@media (max-width: 900px) {
+  .model-cards,
+  .metrics-grid,
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .class-table-header,
+  .class-table-row {
+    grid-template-columns: 54px repeat(4, minmax(60px, 1fr));
+    font-size: 0.7rem;
+  }
+}
